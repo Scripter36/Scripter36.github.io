@@ -12,12 +12,11 @@
 .motion-demo progress::-webkit-progress-value { background: #b6dae2; }
 .motion-demo progress::-moz-progress-bar { background: #b6dae2; }
 .motion-demo__elapsed { font-size: .95rem; font-variant-numeric: tabular-nums; }
-.motion-demo__controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 1rem 0 .75rem; }
-.motion-demo__controls button { border: 1px solid #d4d9dc; border-radius: 7px; background: #fff; color: #30383d; min-width: 42px; min-height: 42px; padding: .5rem .8rem; }
-.motion-demo__controls button:hover { background: #f0f3f4; }
-.motion-demo__motions { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
-.motion-demo__motions button { border: 0; border-radius: 6px; color: #626b70; background: transparent; padding: .45rem .8rem; }
-.motion-demo__motions button[aria-pressed="true"] { color: #18465a; background: #e8f0f3; }
+.motion-demo__motions { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1rem 0 .75rem; }
+.motion-demo__indicator { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 6px; background: #e8f0f3; pointer-events: none; }
+.motion-demo__motions button { position: relative; z-index: 1; border: 0; border-radius: 6px; color: #626b70; background: transparent; padding: .45rem .8rem; transition: color 240ms; }
+.motion-demo__motions button[aria-pressed="true"] { color: #18465a; }
+.motion-demo:not([data-enhanced]) .motion-demo__motions button[aria-pressed="true"] { background: #e8f0f3; }
 .motion-demo__intro { margin: 0 0 2.25rem; text-align: center; font-size: clamp(1.625rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .motion-demo__word {
   display: inline-block; position: relative; height: 1.75em; padding-block: .25em; margin-block: -.25em; box-sizing: border-box;
@@ -41,8 +40,6 @@
 .motion-demo__fallback { margin: .75rem 0; text-align: center; }
 .motion-demo[data-enhanced] .motion-demo__fallback { display: none; }
 @media (max-width: 480px) {
-  .motion-demo__controls { gap: .3rem; }
-  .motion-demo__controls button { padding: .45rem .6rem; }
   .motion-demo__motions button { padding: .45rem .6rem; }
   .motion-demo__overlay { padding: 1rem; }
 }
@@ -59,8 +56,6 @@
 .motion-demo__card-progress progress::-webkit-progress-bar { background: transparent; }
 .motion-demo__card-progress progress::-webkit-progress-value { background: rgba(255, 255, 255, .65); }
 .motion-demo__card-progress progress::-moz-progress-bar { background: rgba(255, 255, 255, .65); }
-.motion-demo__controls button { display: inline-flex; align-items: center; justify-content: center; padding: .6rem; }
-.motion-demo__controls > div { display: flex; gap: .4rem; }
 .motion-demo__icon { display: block; width: 20px; height: 20px; }
 .motion-demo__icon[hidden] { display: none; }
 
@@ -69,17 +64,28 @@
 .motion-demo__card-progress:hover::after, .motion-demo__card-progress:focus-within::after { opacity: 1; }
 .motion-demo__card-progress:focus-within progress { height: 6px; }
 
-.amass-demo { margin: 1.75rem 0 2.5rem; }
-.amass-demo video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 8px 20px -6px rgb(30 45 54 / 20%), 0 2px 6px rgb(30 45 54 / 10%); }
-.amass-demo figcaption { margin-top: .75rem; color: #626b70; font-size: .9rem; line-height: 1.6; }
 
-.citation__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.citation__heading .title { margin: 0; }
-.citation__code { overflow: hidden; border: 1px solid #e2e7ea; border-radius: 10px; background: #f6f8f9; }
+.citation__code { position: relative; overflow: hidden; border: 1px solid #e2e7ea; border-radius: 10px; background: #f6f8f9; }
 .citation__code pre { margin: 0; padding: 1.25rem 1.5rem; overflow-x: auto; background: transparent; color: #30383d; }
 .citation__code pre, .citation__code code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: .875rem; line-height: 1.7; font-weight: 400; tab-size: 2; }
-.citation__copy { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 94px; min-height: 40px; padding: .45rem .75rem; border: 1px solid #d4d9dc; border-radius: 7px; background: #fff; color: #30383d; font: inherit; font-size: .9rem; cursor: pointer; }
-.citation__copy[hidden] { display: none; }
-.citation__copy:hover { background: #f0f3f4; }
-.citation__copy:focus-visible { outline: 3px solid #237e9d; outline-offset: 3px; }
 @media (max-width: 480px) { .citation__code pre { padding: 1rem; } }
+
+.motion-demo__frame { position: relative; }
+.motion-demo__stage { cursor: pointer; }
+.motion-demo__arrow { position: absolute; top: 18px; bottom: 18px; z-index: 2; display: none; align-items: center; justify-content: center; width: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; opacity: .45; transition: opacity 150ms, background 150ms; }
+.motion-demo[data-enhanced] .motion-demo__arrow { display: inline-flex; }
+.motion-demo__arrow:hover, .motion-demo__arrow:focus-visible { opacity: .9; background: #eef1f3; }
+.motion-demo__arrow--prev { left: -60px; }
+.motion-demo__arrow--next { right: -60px; }
+.motion-demo__paused { position: absolute; top: 50%; left: 50%; z-index: 1; display: none; align-items: center; justify-content: center; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: rgb(255 255 255 / 82%); pointer-events: none; }
+.motion-demo[data-paused="true"][data-phase="video"] .motion-demo__paused { display: flex; }
+.motion-demo--clips { margin-top: 1.75rem; }
+.motion-demo--clips h3 { margin-bottom: .75rem; }
+.motion-demo--clips .motion-demo__notes { margin-top: .75rem; }
+@media (max-width: 860px) { .motion-demo[data-enhanced] .motion-demo__arrow { display: none; } }
+
+.citation__copy { position: absolute; top: .6rem; right: .6rem; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #626b70; cursor: pointer; }
+.citation__copy[hidden] { display: none; }
+.citation__copy:hover { background: #e6ebee; color: #30383d; }
+.citation__copy:focus-visible { outline: 3px solid #237e9d; outline-offset: 2px; }
+.citation__copy svg[hidden] { display: none; }

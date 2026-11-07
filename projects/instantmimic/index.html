@@ -53,12 +53,12 @@
   <link rel="stylesheet" href="/assets/project-page/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/project-page/css/nerfies.css">
-  <link rel="stylesheet" href="./assets/demo.css?v=44a7623212">
-  <script defer src="./assets/demo.js?v=37778aa38d"></script>
-  <link rel="stylesheet" href="./assets/paper-figures.css?v=b164b9fb43">
+  <link rel="stylesheet" href="./assets/demo.css?v=8d9d9e7719">
+  <script defer src="./assets/demo.js?v=fd438ab585"></script>
+  <link rel="stylesheet" href="./assets/paper-figures.css?v=26f27cf2b0">
   <link rel="stylesheet" href="./assets/typography.css?v=834f25223f">
   <script defer src="./assets/paper-figures.js?v=1754f3270c"></script>
-  <script defer src="./assets/citation.js?v=a227ace20b"></script>
+  <script defer src="./assets/citation.js?v=5576856291"></script>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=im1">
 
   <script defer src="/assets/project-page/js/fontawesome.all.min.js"></script>
@@ -192,10 +192,11 @@
 <section class="hero teaser motion-demo-section">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <div id="motion-demo" class="motion-demo" tabindex="0" aria-label="Motion learning demonstration">
+      <div id="motion-demo" class="motion-demo" data-demo="motion-demo-data" tabindex="0" aria-label="Motion learning demonstration">
         <h2 class="motion-demo__intro" data-headline aria-label="InstantMimic learns to walk in 1.14 seconds.">
           <span aria-hidden="true">InstantMimic learns to<br><span class="motion-demo__word" data-headline-motion><span data-current>walk</span></span> in <span class="motion-demo__word motion-demo__word--time" data-headline-time><span data-current>1.14</span></span> s.</span>
         </h2>
+        <div class="motion-demo__frame">
         <div class="motion-demo__viewport" data-viewport>
           <div class="motion-demo__rail" data-rail>
             <article class="motion-demo__card" data-card role="group" aria-roledescription="slide" aria-label="Walk">
@@ -217,16 +218,9 @@
             </article>
           </div>
         </div>
-        <div class="motion-demo__controls motion-demo__enhanced">
-          <button type="button" data-prev aria-label="Previous motion" title="Previous motion"><img class="motion-demo__icon" src="./assets/phosphor/caret-left.svg" width="20" height="20" alt=""></button>
-          <div>
-            <button type="button" data-pause aria-label="Pause demo" title="Pause">
-              <img class="motion-demo__icon" data-pause-icon src="./assets/phosphor/pause.svg" width="20" height="20" alt="">
-              <img class="motion-demo__icon" data-play-icon src="./assets/phosphor/play.svg" width="20" height="20" alt="" hidden>
-            </button>
-            <button type="button" data-replay aria-label="Replay motion" title="Replay"><img class="motion-demo__icon" src="./assets/phosphor/arrow-counter-clockwise.svg" width="20" height="20" alt=""></button>
-          </div>
-          <button type="button" data-next aria-label="Next motion" title="Next motion"><img class="motion-demo__icon" src="./assets/phosphor/caret-right.svg" width="20" height="20" alt=""></button>
+          <button type="button" class="motion-demo__arrow motion-demo__arrow--prev motion-demo__enhanced" data-prev aria-label="Previous" title="Previous"><img class="motion-demo__icon" src="./assets/phosphor/caret-left.svg" width="20" height="20" alt=""></button>
+          <button type="button" class="motion-demo__arrow motion-demo__arrow--next motion-demo__enhanced" data-next aria-label="Next" title="Next"><img class="motion-demo__icon" src="./assets/phosphor/caret-right.svg" width="20" height="20" alt=""></button>
+          <span class="motion-demo__paused" aria-hidden="true"><img src="./assets/phosphor/play.svg" width="28" height="28" alt=""></span>
         </div>
         <nav class="motion-demo__motions motion-demo__enhanced" aria-label="Choose a motion">
           <button type="button" data-motion aria-pressed="true">Walk</button>
@@ -448,22 +442,44 @@
           reaching a success rate comparable to PHC within 30 minutes. We then freeze the decoder
           and train a downstream goal-position tracking policy in its latent action space.
           The policy learns to reach target positions after one minute of training.</p>
-        <figure class="amass-demo">
-          <h3 class="title is-5">Learning AMASS in 30 minutes</h3>
-          <video controls muted playsinline loop preload="metadata" width="1440" height="960" poster="./assets/amass-latent.jpg?v=c94de5107e" aria-label="Sampling the latent controller">
-            <source src="./assets/amass-latent.mp4?v=a421439c83" type="video/mp4">
-            <a href="./assets/amass-latent.mp4?v=a421439c83">Watch the video</a>
-          </video>
-          <figcaption>Starting from random motion frames, the characters move by sampling a new latent command every second.</figcaption>
-        </figure>
-        <figure class="amass-demo">
-          <h3 class="title is-5">Goal-position tracking in one minute</h3>
-          <video controls muted playsinline loop preload="metadata" width="1440" height="960" poster="./assets/amass-goal.jpg?v=7a3cc3ab6c" aria-label="Goal-position tracking">
-            <source src="./assets/amass-goal.mp4?v=ea70bb601a" type="video/mp4">
-            <a href="./assets/amass-goal.mp4?v=ea70bb601a">Watch the video</a>
-          </video>
-          <figcaption>A downstream policy guides the character toward target positions through the frozen decoder.</figcaption>
-        </figure>
+        <div id="amass-demo" class="motion-demo motion-demo--clips" data-demo="amass-demo-data" tabindex="0" aria-label="AMASS results">
+          <h3 class="title is-5" data-demo-title>Learning AMASS in 30 minutes</h3>
+          <div class="motion-demo__frame">
+            <div class="motion-demo__viewport" data-viewport>
+              <div class="motion-demo__rail" data-rail>
+                <article class="motion-demo__card" data-card role="group" aria-roledescription="slide" aria-label="Learning AMASS in 30 minutes">
+                  <div class="motion-demo__stage" data-stage>
+                    <video controls muted playsinline preload="auto" poster="./assets/amass-latent.jpg?v=c94de5107e" aria-label="Sampling the latent controller">
+                      <source src="./assets/amass-latent.mp4?v=847df12433" type="video/mp4">
+                    </video>
+                    <div class="motion-demo__overlay" data-overlay hidden>
+                      <strong data-message></strong>
+                      <progress data-training-progress value="0" max="1" hidden></progress>
+                      <span class="motion-demo__elapsed" data-elapsed aria-hidden="true"></span>
+                    </div>
+                    <div class="motion-demo__card-progress motion-demo__enhanced">
+                      <progress data-card-progress value="0" max="5" aria-hidden="true"></progress>
+                      <input data-seek type="range" min="0" max="5" step="any" value="0" aria-label="Playback position">
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <button type="button" class="motion-demo__arrow motion-demo__arrow--prev motion-demo__enhanced" data-prev aria-label="Previous" title="Previous"><img class="motion-demo__icon" src="./assets/phosphor/caret-left.svg" width="20" height="20" alt=""></button>
+            <button type="button" class="motion-demo__arrow motion-demo__arrow--next motion-demo__enhanced" data-next aria-label="Next" title="Next"><img class="motion-demo__icon" src="./assets/phosphor/caret-right.svg" width="20" height="20" alt=""></button>
+            <span class="motion-demo__paused" aria-hidden="true"><img src="./assets/phosphor/play.svg" width="28" height="28" alt=""></span>
+          </div>
+          <p class="motion-demo__notes" data-demo-caption>Starting from random motion frames, the characters move by sampling a new latent command every second.</p>
+          <span class="is-sr-only" data-status role="status" aria-live="polite"></span>
+          <script type="application/json" id="amass-demo-data">[
+  {"id": "amass-latent", "name": "Learning AMASS in 30 minutes", "title": "Learning AMASS in 30 minutes",
+   "video": "assets/amass-latent.mp4?v=847df12433", "poster": "assets/amass-latent.jpg?v=c94de5107e",
+   "caption": "Starting from random motion frames, the characters move by sampling a new latent command every second."},
+  {"id": "amass-goal", "name": "Goal-position tracking in one minute", "title": "Goal-position tracking in one minute",
+   "video": "assets/amass-goal.mp4?v=4a4aadd687", "poster": "assets/amass-goal.jpg?v=7a3cc3ab6c",
+   "caption": "A downstream policy guides the character toward target positions through the frozen decoder."}
+]</script>
+        </div>
       </div>
     </div>
   </div>
@@ -477,16 +493,58 @@
         <p>Making a task train fast takes a lot of code work, debugging and measurement, so the
           <a href="https://github.com/Scripter36/InstantMimic">code release</a> includes skills that let coding
           agents do much of it. A coding agent ported BeyondMimic's G1 motion tracking from mjlab, and we turned
-          that workflow into a porting skill. The port matches mjlab's tracking quality and trains about
-          2.2&times; faster.</p>
-        <figure class="agent-port">
-          <h3 class="title is-5">BeyondMimic G1 training throughput</h3>
-          <div class="agent-port__bars" role="img" aria-label="Training throughput: mjlab 245 thousand, InstantMimic 541 thousand steps per second">
-            <div class="agent-port__row"><span>mjlab 1.6.0</span><div class="agent-port__track"><i style="width:45.3%"></i></div><strong>245k</strong></div>
-            <div class="agent-port__row agent-port__row--ours"><span>InstantMimic</span><div class="agent-port__track"><i style="width:100%"></i></div><strong>541k</strong></div>
-          </div>
-          <figcaption>Environment steps per second on an RTX 5090.
-            <a href="https://instantmimic.readthedocs.io/en/latest/guides/beyondmimic/#how-this-port-was-made">Details</a></figcaption>
+          that workflow into a <strong>porting skill</strong>. The port tracks nearly as well as mjlab and trains about
+          2.2&times; faster. Tuning its training settings with the <strong>hyperparameter search skill</strong> gives
+          another 2.2&times;: the tuned port reaches mjlab's final tracking error 4.8&times; sooner than mjlab.</p>
+<figure class="paper-figure agent-port-curve">
+          <h3 class="title is-5">Active training time to reach mjlab's final tracking error</h3>
+          <div class="paper-figure__plot">
+<svg viewBox="0 0 680 330" role="img" aria-label="MPKPE against active training time for mjlab and two InstantMimic configurations">
+<defs><clipPath id="im-bm-clip-page"><rect x="64" y="12" width="600" height="258"/></clipPath></defs>
+<line class="plot-grid" x1="64" x2="664" y1="229.3" y2="229.3"/>
+<text class="plot-tick" x="54" y="233.3" text-anchor="end">100</text>
+<line class="plot-grid" x1="64" x2="664" y1="174.9" y2="174.9"/>
+<text class="plot-tick" x="54" y="178.9" text-anchor="end">120</text>
+<line class="plot-grid" x1="64" x2="664" y1="120.6" y2="120.6"/>
+<text class="plot-tick" x="54" y="124.6" text-anchor="end">140</text>
+<line class="plot-grid" x1="64" x2="664" y1="66.3" y2="66.3"/>
+<text class="plot-tick" x="54" y="70.3" text-anchor="end">160</text>
+<line class="plot-grid" x1="64" x2="664" y1="12.0" y2="12.0"/>
+<text class="plot-tick" x="54" y="16.0" text-anchor="end">180</text>
+<line class="plot-axis" x1="64.0" x2="64.0" y1="270" y2="275"/>
+<text class="plot-tick" x="64.0" y="292" text-anchor="middle">0</text>
+<line class="plot-axis" x1="206.9" x2="206.9" y1="270" y2="275"/>
+<text class="plot-tick" x="206.9" y="292" text-anchor="middle">10</text>
+<line class="plot-axis" x1="349.7" x2="349.7" y1="270" y2="275"/>
+<text class="plot-tick" x="349.7" y="292" text-anchor="middle">20</text>
+<line class="plot-axis" x1="492.6" x2="492.6" y1="270" y2="275"/>
+<text class="plot-tick" x="492.6" y="292" text-anchor="middle">30</text>
+<line class="plot-axis" x1="635.4" x2="635.4" y1="270" y2="275"/>
+<text class="plot-tick" x="635.4" y="292" text-anchor="middle">40</text>
+<path class="plot-axis" fill="none" d="M64,12 V270 H664"/>
+<text class="plot-label" x="364.0" y="320" text-anchor="middle">Active training time (min)</text>
+<text class="plot-label" transform="translate(18 141.0) rotate(-90)" text-anchor="middle">MPKPE (mm)</text>
+<line class="plot-threshold" x1="64" x2="664" y1="209.7" y2="209.7"/>
+<g clip-path="url(#im-bm-clip-page)" fill="none" stroke-width="2.5" stroke-linejoin="round">
+<polyline stroke="#5f5f5f" points="112.5,-967.4 160.8,-99.4 209.0,16.3 257.5,76.9 305.3,127.8 353.0,146.8 400.7,180.7 448.3,181.1 496.0,193.3 543.6,202.7 591.2,207.4 638.7,218.9"/>
+<polyline stroke="#6b97b5" points="85.6,-678.5 107.3,-241.7 128.8,2.4 150.3,83.9 171.8,123.3 193.3,142.6 214.7,167.7 236.0,176.6 257.4,196.5 278.8,206.4 300.2,205.0 321.7,214.1"/>
+<polyline stroke="#2f5d7c" points="78.5,-292.0 92.8,63.4 107.1,148.6 121.5,184.8 135.8,197.3 150.2,191.8 164.6,190.8 178.9,215.5 193.3,213.9 207.8,217.4 222.1,235.4 236.5,224.7"/>
+</g>
+<line stroke="#5f5f5f" stroke-width="1.5" stroke-dasharray="2 3" x1="600.5" x2="600.5" y1="209.7" y2="270"/>
+<circle fill="#5f5f5f" cx="600.5" cy="209.7" r="4.5" stroke-width="1.5" style="stroke:var(--im-surface,#fff)"/>
+<line stroke="#6b97b5" stroke-width="1.5" stroke-dasharray="2 3" x1="311.2" x2="311.2" y1="209.7" y2="270"/>
+<circle fill="#6b97b5" cx="311.2" cy="209.7" r="4.5" stroke-width="1.5" style="stroke:var(--im-surface,#fff)"/>
+<line stroke="#2f5d7c" stroke-width="1.5" stroke-dasharray="2 3" x1="175.5" x2="175.5" y1="209.7" y2="270"/>
+<circle fill="#2f5d7c" cx="175.5" cy="209.7" r="4.5" stroke-width="1.5" style="stroke:var(--im-surface,#fff)"/>
+<path class="agent-port-curve__span" d="M178.5,239.7 V243.7 H308.2 V239.7"/>
+<text class="agent-port-curve__gain" x="243.3" y="259.7" text-anchor="middle"><tspan>2.2×</tspan> HPO</text>
+<path class="agent-port-curve__span" d="M314.2,239.7 V243.7 H597.5 V239.7"/>
+<text class="agent-port-curve__gain" x="455.8" y="259.7" text-anchor="middle"><tspan>2.2×</tspan> throughput</text>
+</svg>
+          <div class="paper-figure__legend"><span><i style="--series-color:#5f5f5f" aria-hidden="true"></i>mjlab <strong>37 min 33 s</strong></span><span><i style="--series-color:#6b97b5" aria-hidden="true"></i>InstantMimic, mjlab's PPO settings <strong>17 min 18 s</strong></span><span><i style="--series-color:#2f5d7c" aria-hidden="true"></i>InstantMimic, HPO-tuned settings <strong>7 min 48 s</strong></span><span><i class="agent-port-curve__goal" aria-hidden="true"></i>mjlab final MPKPE, 107 mm</span></div></div>
+          <figcaption>Mean of two seeds. Each time is when a run first reaches mjlab's final MPKPE,
+            in active training time on an RTX 5090.
+            <a href="https://instantmimic.readthedocs.io/en/latest/guides/beyondmimic/#tune-the-training-settings-with-hpo">Details</a></figcaption>
         </figure>
       </div>
     </div>
@@ -499,14 +557,13 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <div class="citation__heading">
-          <h2 class="title is-3">BibTeX</h2>
-          <button class="citation__copy" type="button" data-copy-citation hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4" stroke-linejoin="round"/></svg>
-            <span data-copy-label>Copy</span>
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <div class="citation__code">
+          <button class="citation__copy" type="button" data-copy-citation aria-label="Copy BibTeX" title="Copy" hidden>
+            <svg data-copy-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4" stroke-linejoin="round"/></svg>
+            <svg data-copied-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" hidden><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-        </div>
-        <div class="citation__code"><pre><code data-citation>@inproceedings{choi2026instantmimic,
+          <pre><code data-citation>@inproceedings{choi2026instantmimic,
   title     = {{InstantMimic}: A High Performance System for
                Learning Physics-based Skills in Seconds},
   author    = {Choi, Ikjun and Leem, Geonho and Won, Jungdam},

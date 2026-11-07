@@ -2,7 +2,14 @@
   const section = document.getElementById('bibtex');
   const button = section?.querySelector('[data-copy-citation]');
   if (!button) return;
-  const label = button.querySelector('[data-copy-label]');
+  const copyIcon = button.querySelector('[data-copy-icon]');
+  const copiedIcon = button.querySelector('[data-copied-icon]');
+  const showCopied = copied => {
+    // SVG elements have no hidden property, so set the attribute.
+    copyIcon.toggleAttribute('hidden', copied);
+    copiedIcon.toggleAttribute('hidden', !copied);
+    button.title = copied ? 'Copied' : 'Copy';
+  };
   const status = section.querySelector('[data-copy-status]');
   let reset;
   function copyWithoutClipboard(text) {
@@ -33,12 +40,12 @@
         try { await navigator.clipboard.writeText(text); }
         catch { copyWithoutClipboard(text); }
       } else copyWithoutClipboard(text);
-      label.textContent = 'Copied';
+      showCopied(true);
       status.textContent = 'BibTeX copied to clipboard.';
     } catch {
-      label.textContent = 'Copy';
+      showCopied(false);
       status.textContent = 'Could not copy. Select the BibTeX text to copy it manually.';
     }
-    reset = setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+    reset = setTimeout(() => showCopied(false), 2000);
   });
 })();

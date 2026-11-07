@@ -61,12 +61,14 @@
 
 #profile-panel > .paper-figure__summary { display: flex; justify-content: flex-start; gap: .75rem 2rem; }
 
-.agent-port { margin: 1.5rem 0 0; }
-.agent-port__bars { display: grid; gap: .55rem; }
-.agent-port__row { display: grid; grid-template-columns: 7.5rem 1fr 3.5rem; align-items: center; gap: .75rem; font-size: .95rem; }
-.agent-port__row strong { text-align: right; font-variant-numeric: tabular-nums; }
-.agent-port__track { height: 14px; border-radius: 4px; background: #eef0f2; overflow: hidden; }
-.agent-port__track i { display: block; height: 100%; border-radius: 4px; background: #9a9a9a; }
-.agent-port__row--ours .agent-port__track i { background: #2f5d7c; }
-.agent-port figcaption { margin-top: .75rem; font-size: .9rem; color: #555; }
-@media (max-width: 480px) { .agent-port__row { grid-template-columns: 6.5rem 1fr 3rem; gap: .5rem; font-size: .85rem; } }
+.agent-port-curve { margin-top: 1.5rem; }
+.agent-port-curve .plot-tick { fill: #626b70; font-size: 13px; }
+.agent-port-curve .plot-threshold { stroke: #8a9399; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.agent-port-curve .paper-figure__legend i.agent-port-curve__goal { height: 0; background: none; border-top: 1.5px dashed #8a9399; }
+
+.agent-port-curve__span { fill: none; stroke: #8a9399; stroke-width: 1.2; }
+.agent-port-curve__gain { fill: #626b70; font-size: 13px; }
+.agent-port-curve__gain tspan { fill: #363636; font-weight: 700; }
+.agent-port-curve .paper-figure__legend { flex-direction: column; flex-wrap: nowrap; gap: .2rem; max-width: calc(22rem + 9.41%); padding-left: 9.41%; }  /* 64/680: the plot axis inside the SVG */
+.agent-port-curve .paper-figure__legend span { display: flex; }
+.agent-port-curve .paper-figure__legend strong { margin-left: auto; padding-left: .75rem; color: #363636; font-variant-numeric: tabular-nums; white-space: nowrap; }

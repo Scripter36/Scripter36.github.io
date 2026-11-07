@@ -1,16 +1,47 @@
-(() => {
-  const root = document.getElementById('motion-demo');
-  if (!root) return;
-  const motions = JSON.parse(document.getElementById('motion-demo-data').textContent);
+// Card carousel of short clips. Each clip can first replay its measured
+// training time; clips without one play straight away.
+document.querySelectorAll('[data-demo]').forEach(root => {
+  const motions = JSON.parse(document.getElementById(root.dataset.demo).textContent);
   const PLAYBACK_SECONDS = 5;
+  const training = i => (motions[i].activeSeconds || 0) > 0;
   const viewport = root.querySelector('[data-viewport]');
   const rail = root.querySelector('[data-rail]');
   const template = rail.querySelector('[data-card]');
   const status = root.querySelector('[data-status]');
-  const pause = root.querySelector('[data-pause]');
+  const title = root.querySelector('[data-demo-title]');
+  const caption = root.querySelector('[data-demo-caption]');
   const choices = [...root.querySelectorAll('[data-motion]')];
+  // The selected motion's pill slides between choices, like the figure tabs.
+  let indicator = null;
+  if (choices.length) {
+    indicator = document.createElement('span');
+    indicator.className = 'motion-demo__indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    choices[0].parentElement.prepend(indicator);
+  }
+  function moveIndicator(animate) {
+    if (!indicator) return;
+    const target = choices.find(button => button.getAttribute('aria-pressed') === 'true');
+    if (!target) return;
+    const to = {x: target.offsetLeft, y: target.offsetTop, w: target.offsetWidth, h: target.offsetHeight};
+    // Start from where the pill is drawn now, including a running animation.
+    const box = indicator.getBoundingClientRect();
+    const list = indicator.parentElement.getBoundingClientRect();
+    const from = 'placed' in indicator.dataset ? {x: box.left - list.left, y: box.top - list.top, w: box.width, h: box.height} : to;
+    indicator.getAnimations().forEach(running => running.cancel());
+    indicator.style.transform = `translate(${to.x}px, ${to.y}px)`;
+    indicator.style.width = `${to.w}px`;
+    indicator.style.height = `${to.h}px`;
+    indicator.dataset.placed = '';
+    if (!animate || reducedMotion) return;
+    indicator.animate([
+      {transform: `translate(${from.x}px, ${from.y}px)`, width: `${from.w}px`, height: `${from.h}px`},
+      {transform: `translate(${to.x}px, ${to.y}px)`, width: `${to.w}px`, height: `${to.h}px`}
+    ], {duration: 240, easing: 'cubic-bezier(.2, 0, 0, 1)'});
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const headline = root.querySelector('[data-headline]');
+  const fieldElement = name => root.querySelector(`[data-headline-${name}]`);
   function setHeadlineWidth(element, item, animate = false, fromWidth = 0) {
     element.style.transition = 'none';
     if (animate) element.style.width = `${fromWidth}px`;
@@ -21,10 +52,10 @@
     if (animate) element.style.width = `${item.getBoundingClientRect().width}px`;
   }
 
-  const headlineFields = [
-    {element: root.querySelector('[data-headline-motion]'), values: motions.map(motion => motion.action)},
-    {element: root.querySelector('[data-headline-time]'), values: motions.map(motion => motion.activeSeconds.toFixed(2))}
-  ].map(field => {
+  const headlineFields = (headline ? [
+    {element: fieldElement('motion'), values: motions.map(motion => motion.action)},
+    {element: fieldElement('time'), values: motions.map(motion => (motion.activeSeconds || 0).toFixed(2))}
+  ] : []).map(field => {
     const items = field.values.map((value, i) => {
       const item = document.createElement('span');
       item.textContent = value;
@@ -37,7 +68,28 @@
     return {...field, items, animations: []};
   });
 
+  // Swap a title or caption by fading it out and back in.
+  function fadeText(element, text) {
+    if (!element || element.textContent === text && !element.getAnimations().length) return;
+    element.getAnimations().forEach(running => running.cancel());
+    if (reducedMotion) { element.textContent = text; return; }
+    const out = element.animate([{opacity: 1}, {opacity: 0}], {duration: 150, easing: 'ease-out', fill: 'forwards'});
+    out.addEventListener('finish', () => {
+      element.textContent = text;
+      out.cancel();
+      element.animate([{opacity: 0}, {opacity: 1}], {duration: 200, easing: 'ease-in'});
+    }, {once: true});
+  }
+
   function updateHeadline(next, previous) {
+    if (next !== previous) {
+      fadeText(title, motions[next].title);
+      fadeText(caption, motions[next].caption);
+    } else {
+      if (title) title.textContent = motions[next].title;
+      if (caption) caption.textContent = motions[next].caption;
+    }
+    if (!headline) return;
     headline.setAttribute('aria-label', `InstantMimic learns to ${motions[next].action} in ${motions[next].activeSeconds.toFixed(2)} seconds.`);
     headlineFields.forEach(field => {
       field.animations.forEach(animation => animation.cancel());
@@ -87,9 +139,9 @@
       seek: element.querySelector('[data-seek]'),
       pendingSeek: null
     };
-    card.progress.max = motion.activeSeconds;
+    card.progress.max = motion.activeSeconds || 1;
     card.progress.value = 0;
-    card.cardProgress.max = motion.activeSeconds + PLAYBACK_SECONDS;
+    card.cardProgress.max = (motion.activeSeconds || 0) + PLAYBACK_SECONDS;
     card.cardProgress.value = 0;
     card.seek.max = card.cardProgress.max;
     card.seek.value = 0;
@@ -132,11 +184,25 @@
   let loadingTimer = null;
   const current = () => cards[index];
   const active = () => !paused && !scrubbing && inView && !document.hidden && !animation;
-  const duration = () => motions[index].activeSeconds * 1000;
+  const duration = () => (motions[index].activeSeconds || 0) * 1000;
   const wrap = value => (value + motions.length) % motions.length;
 
+  // With two clips the previous and next neighbours are the same card, so the
+  // previous slot shows a static copy of it.
+  function neighbour(card) {
+    if (!card.ghost) {
+      card.ghost = card.element.cloneNode(true);
+      card.ghost.inert = true;
+      card.ghost.setAttribute('aria-hidden', 'true');
+      card.ghost.querySelector('video').removeAttribute('autoplay');
+    }
+    return card.ghost;
+  }
+
   function renderOrder() {
-    rail.replaceChildren(cards[wrap(index - 1)].element, current().element, cards[wrap(index + 1)].element);
+    const previous = cards[wrap(index - 1)];
+    const next = cards[wrap(index + 1)];
+    rail.replaceChildren(previous === next ? neighbour(previous) : previous.element, current().element, next.element);
     cards.forEach((card, i) => {
       card.element.inert = i !== index;
       card.element.setAttribute('aria-hidden', String(i !== index));
@@ -149,13 +215,11 @@
     renderOrder();
     root.dataset.transitioning = 'false';
     previousTick = performance.now();
+    playVideo();
   }
 
   function updateControls() {
-    pause.querySelector('[data-pause-icon]').hidden = paused;
-    pause.querySelector('[data-play-icon]').hidden = !paused;
-    pause.setAttribute('aria-label', paused ? 'Resume demo' : 'Pause demo');
-    pause.title = paused ? 'Resume' : 'Pause';
+    root.dataset.paused = String(paused);
     root.dataset.phase = phase;
   }
 
@@ -217,12 +281,12 @@
     const card = current();
     const value = Math.max(0, Math.min(card.cardProgress.max, position));
     elapsed = Math.min(value * 1000, duration());
-    phase = value < motions[index].activeSeconds ? 'training' : 'video';
-    seekVideo(card, Math.max(0, value - motions[index].activeSeconds));
+    phase = value < (motions[index].activeSeconds || 0) ? 'training' : 'video';
+    seekVideo(card, Math.max(0, value - (motions[index].activeSeconds || 0)));
     card.progress.value = elapsed / 1000;
     card.overlay.hidden = phase === 'video';
     card.message.textContent = paused || scrubbing ? 'Training paused' : 'Training…';
-    card.elapsed.textContent = `${(elapsed / 1000).toFixed(2)} / ${motions[index].activeSeconds.toFixed(2)} s`;
+    if (training(index)) card.elapsed.textContent = `${(elapsed / 1000).toFixed(2)} / ${motions[index].activeSeconds.toFixed(2)} s`;
     previousTick = performance.now();
     status.textContent = phase === 'training' ? 'Training time replay' : 'Playback';
     updateCardProgress();
@@ -246,7 +310,7 @@
     const card = current();
     card.overlay.hidden = false;
     card.message.textContent = 'This clip could not be loaded.';
-    card.elapsed.textContent = 'Try Replay or choose another motion.';
+    card.elapsed.textContent = 'Choose another clip.';
     status.textContent = 'Video unavailable';
     updateControls();
   }
@@ -276,7 +340,7 @@
       paused = true;
       card.overlay.hidden = false;
       card.message.textContent = 'Ready to play';
-      card.elapsed.textContent = 'Press Resume to watch.';
+      card.elapsed.textContent = 'Click the video to watch.';
       status.textContent = 'Playback paused';
       updateControls();
     });
@@ -292,17 +356,18 @@
     updateHeadline(index, oldIndex);
     playing = false;
     elapsed = 0;
-    phase = 'training';
+    phase = training(index) ? 'training' : 'video';
     const card = current();
     card.video.pause();
     seekVideo(card, 0);
     if (card.video.error) card.video.load();
     card.progress.value = 0;
-    card.overlay.hidden = false;
+    card.overlay.hidden = phase === 'video';
     card.message.textContent = paused ? 'Training paused' : 'Training…';
-    card.elapsed.textContent = `0.00 / ${motions[index].activeSeconds.toFixed(2)} s`;
-    status.textContent = `${motions[index].name}: training time replay`;
+    if (phase === 'training') card.elapsed.textContent = `0.00 / ${motions[index].activeSeconds.toFixed(2)} s`;
+    status.textContent = phase === 'training' ? `${motions[index].name}: training time replay` : motions[index].name;
     choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    moveIndicator(oldIndex !== index);
     updateCardProgress();
     updateControls();
     if (oldIndex === index || reducedMotion) { settleTransition(); return; }
@@ -352,8 +417,13 @@
 
   root.querySelector('[data-prev]').addEventListener('click', () => selectMotion(index - 1, -1));
   root.querySelector('[data-next]').addEventListener('click', () => selectMotion(index + 1, 1));
-  root.querySelector('[data-replay]').addEventListener('click', () => selectMotion(index));
-  pause.addEventListener('click', () => setPaused(!paused));
+  // Clicking the video pauses or resumes; the seek bar and arrows keep their own clicks.
+  let swiped = false;
+  viewport.addEventListener('click', (event) => {
+    if (swiped) { swiped = false; return; }
+    if (event.target.closest('[data-seek], [data-prev], [data-next]')) return;
+    setPaused(!paused);
+  });
   choices.forEach((button, i) => button.addEventListener('click', () => selectMotion(i)));
   root.addEventListener('keydown', (event) => {
     if (event.target.matches('input')) return;
@@ -361,6 +431,9 @@
       event.preventDefault();
       const direction = event.key === 'ArrowRight' ? 1 : -1;
       selectMotion(index + direction, direction);
+    } else if (event.key === ' ' && event.target === root) {
+      event.preventDefault();
+      setPaused(!paused);
     }
   });
   function syncVisibility() {
@@ -383,11 +456,16 @@
     const point = event.changedTouches[0];
     const dx = point.clientX - touch.x;
     const dy = point.clientY - touch.y;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) selectMotion(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true;
+      selectMotion(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }
     touch = null;
   }, {passive: true});
   root.dataset.enhanced = '';
   selectMotion(0);
+  window.addEventListener('resize', () => moveIndicator(false));
+  document.fonts?.ready.then(() => moveIndicator(false));
   cards.forEach(card => card.video.load());
   requestAnimationFrame(tick);
-})();
+});
