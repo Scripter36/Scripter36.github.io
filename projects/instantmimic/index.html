@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="/assets/project-page/css/nerfies.css">
   <link rel="stylesheet" href="./assets/demo.css?v=44a7623212">
   <script defer src="./assets/demo.js?v=37778aa38d"></script>
-  <link rel="stylesheet" href="./assets/paper-figures.css?v=5860c98c72">
+  <link rel="stylesheet" href="./assets/paper-figures.css?v=b164b9fb43">
   <link rel="stylesheet" href="./assets/typography.css?v=834f25223f">
   <script defer src="./assets/paper-figures.js?v=1754f3270c"></script>
   <script defer src="./assets/citation.js?v=a227ace20b"></script>
@@ -463,6 +463,30 @@
             <a href="./assets/amass-goal.mp4?v=ea70bb601a">Watch the video</a>
           </video>
           <figcaption>A downstream policy guides the character toward target positions through the frozen decoder.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coding-agents">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Porting environments with coding agents</h2>
+        <p>Making a task train fast takes a lot of code work, debugging and measurement, so the
+          <a href="https://github.com/Scripter36/InstantMimic">code release</a> includes skills that let coding
+          agents do much of it. A coding agent ported BeyondMimic's G1 motion tracking from mjlab, and we turned
+          that workflow into a porting skill. The port matches mjlab's tracking quality and trains about
+          2.2&times; faster.</p>
+        <figure class="agent-port">
+          <h3 class="title is-5">BeyondMimic G1 training throughput</h3>
+          <div class="agent-port__bars" role="img" aria-label="Training throughput: mjlab 245 thousand, InstantMimic 541 thousand steps per second">
+            <div class="agent-port__row"><span>mjlab 1.6.0</span><div class="agent-port__track"><i style="width:45.3%"></i></div><strong>245k</strong></div>
+            <div class="agent-port__row agent-port__row--ours"><span>InstantMimic</span><div class="agent-port__track"><i style="width:100%"></i></div><strong>541k</strong></div>
+          </div>
+          <figcaption>Environment steps per second on an RTX 5090.
+            <a href="https://instantmimic.readthedocs.io/en/latest/guides/beyondmimic/#how-this-port-was-made">Details</a></figcaption>
         </figure>
       </div>
     </div>
