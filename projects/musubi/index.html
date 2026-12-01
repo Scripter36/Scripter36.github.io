@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="MUSUBI trains muscle-driven characters by exploring in joint-torque space, with differentiable muscle dynamics built into the policy.">
+  <meta name="keywords"
+        content="musculoskeletal simulation, muscle-driven characters, biomechanics, deep reinforcement learning, character animation">
+  <meta name="author" content="Ikjun Choi, Jungnam Park, Jungdam Won">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://scripter36.github.io/projects/musubi/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ikjun Choi">
+  <meta property="og:title"
+        content="MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics">
+  <meta property="og:description"
+        content="MUSUBI trains muscle-driven characters by exploring in joint-torque space, with differentiable muscle dynamics built into the policy.">
+  <meta property="og:url" content="https://scripter36.github.io/projects/musubi/">
+  <meta property="og:image" content="https://scripter36.github.io/projects/musubi/assets/teaser.jpg">
+  <meta property="og:image:alt"
+        content="Musculoskeletal control tasks: goal tracking with a human and an ostrich, and forward running with a chimanoid.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+        content="MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics">
+  <meta name="twitter:description"
+        content="MUSUBI trains muscle-driven characters by exploring in joint-torque space, with differentiable muscle dynamics built into the policy.">
+  <meta name="twitter:image" content="https://scripter36.github.io/projects/musubi/assets/teaser.jpg">
+
+  <meta name="citation_title"
+        content="MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics">
+  <meta name="citation_author" content="Choi, Ikjun">
+  <meta name="citation_author" content="Park, Jungnam">
+  <meta name="citation_author" content="Won, Jungdam">
+  <meta name="citation_conference_title" content="Proceedings of the SIGGRAPH Asia 2026 Conference Papers">
+  <meta name="citation_publisher" content="Association for Computing Machinery">
+  <meta name="citation_publication_date" content="2026/11/30">
+  <meta name="citation_online_date" content="2026/11/30">
+  <meta name="citation_isbn" content="9798400728426">
+  <meta name="citation_doi" content="10.1145/3829340.3842169">
+  <meta name="citation_pdf_url"
+        content="https://dl.acm.org/doi/pdf/10.1145/3829340.3842169">
+
+  <title>MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,600,700&amp;display=swap"
+        rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="/assets/project-page/css/bulma.min.css">
+  <link rel="stylesheet" href="/assets/project-page/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/project-page/css/nerfies.css">
+  <link rel="stylesheet" href="./assets/musubi.css">
+  <link rel="stylesheet" href="./assets/typography.css">
+  <script defer src="./assets/citation.js"></script>
+  <script defer src="./assets/musubi.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <script defer src="/assets/project-page/js/fontawesome.all.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics",
+    "description": "MUSUBI trains muscle-driven characters by exploring in joint-torque space, with differentiable muscle dynamics built into the policy.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Ikjun Choi",
+        "url": "https://scripter36.github.io/",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Seoul National University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Jungnam Park",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Seoul National University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Jungdam Won",
+        "url": "https://sites.google.com/view/jungdam",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Seoul National University"
+        }
+      }
+    ],
+    "url": "https://scripter36.github.io/projects/musubi/",
+    "sameAs": "https://doi.org/10.1145/3829340.3842169",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1145/3829340.3842169"
+    },
+    "keywords": [
+      "musculoskeletal simulation",
+      "muscle-driven characters",
+      "biomechanics",
+      "deep reinforcement learning",
+      "character animation"
+    ],
+    "abstract": "Musculoskeletal simulation offers a powerful, biologically grounded framework for generating realistic human and creature motion. However, controlling such systems remains a major challenge due to complex nonlinear muscle dynamics, multi-joint-spanning muscles, and antagonistic interactions that give rise to a high-dimensional, strongly coupled, and redundant control space. Most existing approaches directly predict muscle activations, which leads to inefficient exploration and unstable learning, while multi-level methods alleviate this by decomposing control into intermediate representations but fail to fully exploit end-to-end gradient signals. In this work, we revisit the formulation of musculoskeletal control and propose MUSUBI, a formulation in which fully functional muscle-driven policies emerge naturally through torque-space exploration. Our method treats muscle activations as latent variables and maps them to joint torques through a differentiable muscle dynamics layer embedded in the policy. The resulting torques are used as the mean of the PPO action distribution, enabling stochastic exploration in joint torque space while allowing gradients to update the muscle activation layer. We demonstrate that this formulation leads to more efficient and robust learning across diverse tasks and characters, consistently outperforming prior approaches in terms of convergence speed, training stability, motion quality, and generalization.",
+    "datePublished": "2026-11-30",
+    "isPartOf": {
+      "@type": "Book",
+      "name": "Proceedings of the SIGGRAPH Asia 2026 Conference Papers",
+      "isbn": "9798400728426"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Association for Computing Machinery"
+    },
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://dl.acm.org/doi/pdf/10.1145/3829340.3842169",
+      "encodingFormat": "application/pdf"
+    },
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "mainEntityOfPage": "https://scripter36.github.io/projects/musubi/"
+  }
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://scripter36.github.io/" target="_blank" rel="noopener noreferrer">Ikjun Choi</a>,
+            </span>
+            <span class="author-block">Jungnam Park,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/view/jungdam" target="_blank" rel="noopener noreferrer">Jungdam Won</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://imo.snu.ac.kr/" target="_blank" rel="noopener noreferrer">Intelligent Motion Lab</a>,
+              Seoul National University
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-venue publication-status">
+            SIGGRAPH Asia 2026
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://doi.org/10.1145/3829340.3842169"
+                   target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-acmdl"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Scripter36/InstantMimic"
+                   target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://instantmimic.readthedocs.io/en/latest/guides/muscle-control/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-book"></i></span>
+                  <span>Docs</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="motion-carousel" data-carousel>
+        <div class="motion-carousel__frame">
+          <video muted playsinline preload="metadata" width="720" height="720" poster="./assets/clip-walk.jpg" aria-label="Walk"></video>
+          <button type="button" class="motion-carousel__arrow motion-carousel__arrow--prev" data-prev aria-label="Previous motion">&#8249;</button>
+          <button type="button" class="motion-carousel__arrow motion-carousel__arrow--next" data-next aria-label="Next motion">&#8250;</button>
+          <button type="button" class="lab__icon motion-carousel__toggle" data-carousel-toggle hidden></button>
+        </div>
+        <p class="motion-carousel__caption" data-caption></p>
+        <nav class="lab-segmented motion-carousel__nav" data-motions aria-label="Choose a motion"></nav>
+        <p class="motion-carousel__note">Muscle-driven policies trained with MUSUBI. At run time the character is driven only by the muscle activations the policy outputs.</p>
+        <script type="application/json">[
+  {"name": "Walk", "caption": "Human walk imitation", "video": "./assets/clip-walk.mp4", "poster": "./assets/clip-walk.jpg"},
+  {"name": "Run", "caption": "Human run imitation", "video": "./assets/clip-run.mp4", "poster": "./assets/clip-run.jpg"},
+  {"name": "Backflip", "caption": "Human backflip imitation", "video": "./assets/clip-backflip.mp4", "poster": "./assets/clip-backflip.jpg"},
+  {"name": "Ostrich", "caption": "Ostrich motion imitation", "video": "./assets/clip-ostrich.mp4", "poster": "./assets/clip-ostrich.jpg"},
+  {"name": "Chimanoid", "caption": "Chimanoid forward running", "video": "./assets/clip-chimanoid.mp4", "poster": "./assets/clip-chimanoid.jpg"}
+]</script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="problem">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Exploration Noise on Muscle Activations</h2>
+        <div class="content has-text-justified">
+          <p>At each step, the policy network takes the current state and outputs muscle activations. The
+            simulator runs the muscle dynamics, steps the physics, and returns the next state and a tracking
+            reward. During training, the policy adds random noise to the activations to explore better actions.</p>
+        </div>
+        <figure class="diagram" data-diagram='{"title": "Conventional RL training for muscle control", "layout": "usual", "noise": true}'>
+          <div class="diagram__plot" data-diagram-plot></div>
+          <noscript><img src="./assets/activation_space_control.png" alt="Policy outputs muscle activations. Noise is added to each activation before the simulator."></noscript>
+        </figure>
+
+        <div class="content has-text-justified">
+          <p>A muscle can only pull, so the elbow uses the biceps to bend the arm and the triceps to extend it.
+            If each muscle randomly contracts or relaxes, there are four cases. Only one of them bends the arm.
+            When both contract or both relax, their forces cancel out. Our human model represents the biceps
+            with two lines and the triceps with three. In most of the 32 combinations the biceps and the triceps
+            pull against each other, and only one bends the elbow fully.</p>
+        </div>
+        <div class="lab" data-elbow-lab>
+          <h3 class="lab__title">Exploration noise on opposing muscles</h3>
+          <div class="lab__controls">
+            <div class="lab-segmented" data-elbow-config></div>
+            <button type="button" class="lab__button" data-elbow-sample>Sample random noise</button>
+          </div>
+          <div class="elbow">
+            <img class="elbow__arm" data-elbow-arm src="./assets/diagram/arm-2.webp" alt="Arm skeleton with the biceps in yellow and the triceps in purple" width="900" height="733">
+            <div class="elbow__right">
+              <div class="elbow__plot" data-elbow-plot></div>
+              <table class="elbow__legend" aria-label="Dot legend">
+                <tr><th></th><th>contract</th><th>relax</th></tr>
+                <tr><th class="is-triceps">triceps</th><td><i class="dot dot--triceps dot--on"></i></td><td><i class="dot dot--triceps"></i></td></tr>
+                <tr><th class="is-biceps">biceps</th><td><i class="dot dot--biceps dot--on"></i></td><td><i class="dot dot--biceps"></i></td></tr>
+              </table>
+            </div>
+          </div>
+          <p class="lab__readout" data-elbow-readout aria-live="polite"></p>
+          <noscript><p class="lab__note">This panel needs JavaScript. It plots the elbow torque of every
+            contract-relax combination of the biceps and triceps lines. With two biceps lines and three triceps
+            lines, only one of the 32 combinations bends the elbow fully.</p></noscript>
+        </div>
+
+        <div class="content has-text-justified lab-lead">
+          <p>We see the same effect on an ostrich model. We add independent noise of the same size to every muscle activation and
+            measure how much the right-hip torque changes. When each muscle is split in two or four with the same
+            total strength, more of the noise cancels out and the torque range shrinks. With more muscles,
+            activation noise moves the joints less, and the activation-driven baseline learns more slowly. Noise
+            added directly to the joint torque has the same size at any muscle count.</p>
+        </div>
+        <div class="lab" data-noise-lab>
+          <div class="lab__head">
+            <h3 class="lab__title">Muscle count and hip torque exploration</h3>
+            <button type="button" class="lab__icon" data-noise-toggle></button>
+          </div>
+          <div class="lab__controls">
+            <div class="lab-segmented" data-noise-character></div>
+            <div class="lab-segmented" data-noise-count></div>
+          </div>
+          <div class="noise">
+            <div class="noise__plot" data-noise-plot></div>
+            <figure class="noise__card" data-noise-card>
+              <img src="./assets/diagram/hip-1x.webp" alt="Ostrich right hip muscles with 120 muscles in the model" width="900" height="1110">
+              <figcaption>Ostrich right hip (zoomed)</figcaption>
+            </figure>
+          </div>
+          <p class="lab__readout" data-noise-readout></p>
+          <noscript><p class="lab__note">This panel needs JavaScript. With the same activation noise on every
+            muscle, the standard deviation of the ostrich right-hip torque is 0.098 with 120 muscles, 0.069 with
+            240 muscles and 0.049 with 480 muscles, relative to half the hip torque range. Noise on the joint
+            torque gives 0.122 at any muscle count.</p></noscript>
+          <p class="lab__note">Each muscle gets the same activation noise (std 0.165 around 0.5) in every model. The
+            curves show the resulting torque at one joint in the default pose. Models with 2&times; and 4&times;
+            muscles split each muscle into thinner ones with the same total strength.</p>
+          <script type="application/json">{
+  "sigmaTorque": 0.12246,
+  "ostrich": {"joint": "hip", "variants": [{"n": 120, "std": 0.09777}, {"n": 240, "std": 0.06920}, {"n": 480, "std": 0.04870}]},
+  "chimanoid": {"joint": "lumbar", "variants": [{"n": 120, "std": 0.13691}, {"n": 240, "std": 0.09712}, {"n": 480, "std": 0.06851}]}
+}</script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Torque-Space Exploration</h2>
+        <div class="method" data-method>
+          <div class="method__bar">
+            <nav class="method__steps" data-method-steps aria-label="Method steps"></nav>
+            <button type="button" class="lab__icon" data-method-toggle></button>
+          </div>
+          <div data-method-stage>
+            <div class="diagram__plot" data-method-plot></div>
+            <p class="method__caption" data-method-caption aria-live="polite"></p>
+          </div>
+          <script type="application/json">[
+  {"title": "Activation-space exploration", "layout": "usual", "noise": true, "caption": "In the usual setup, the muscle dynamics sits in the simulator, so the exploration noise goes on the muscle activations."},
+  {"title": "Muscle dynamics as a policy layer", "layout": "musubi", "noise": false, "caption": "The muscle dynamics is differentiable, so MUSUBI moves it from the simulator into the policy as its final layer. The layer turns the predicted activations into the joint torque with the exact muscle model, so there is no regression error."},
+  {"title": "Torque-space exploration", "layout": "musubi", "noise": true, "caption": "The exploration noise goes directly on the joint torque, while the muscle activations stay inside the policy."},
+  {"title": "Gradient through the muscle dynamics", "layout": "musubi", "noise": true, "gradient": true, "caption": "PPO computes the policy gradient with respect to the joint torque, the direction that gives a higher reward. The muscle layer is differentiable, so the gradient flows back through it and updates the activation network."},
+  {"title": "Inference with muscle activations only", "layout": "usual", "noise": false, "caption": "After training, we remove the exploration noise and move the muscle dynamics back into the simulator. The policy outputs only muscle activations. The simulator uses the same muscle dynamics, so it produces the same joint torques as the policy layer."}
+]</script>
+          <noscript>
+            <img src="./assets/activation_space_control.png" alt="Activation-space exploration diagram">
+            <img src="./assets/torque_space_control.png" alt="MUSUBI torque-space exploration diagram">
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Sample Efficiency</h2>
+        <div class="curves" data-curves data-src="./assets/curves.json"
+             data-note-tracking="Deterministic evaluation reward over training samples. Mean of three runs with the same seeds for every method. The shaded band spans the minimum and maximum across seeds. Torque-driven policies output joint torques directly, without muscles. The clipped variant limits them to muscle-induced torque bounds."
+             data-note-muscles="MUSUBI and the activation-driven baseline with 1&times;, 2&times; and 4&times; the base muscle count. The shaded band spans the minimum and maximum across seeds.">
+          <div class="curves__controls">
+            <div class="lab-segmented" data-curve-group></div>
+            <div class="lab-segmented" data-curve-panels></div>
+            <div class="lab-segmented" data-curve-count hidden></div>
+          </div>
+          <div class="curves__stage">
+            <div class="lab__plot" data-curve-plot></div>
+            <div class="curve-tip" data-curve-tip hidden></div>
+          </div>
+          <div class="curves__legend" data-curve-legend aria-label="Show or hide methods"></div>
+          <p class="lab__note" data-curve-note></p>
+          <noscript>
+            <img src="./assets/imitation_eval_reward.svg" alt="Learning curves for walk, run and backflip">
+            <img src="./assets/action_space_complexity_comparison.svg" alt="Learning curves at 1x, 2x and 4x muscles">
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <div class="citation__code">
+          <button class="citation__copy" type="button" data-copy-citation aria-label="Copy BibTeX" title="Copy" hidden>
+            <svg data-copy-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4" stroke-linejoin="round"/></svg>
+            <svg data-copied-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" hidden><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <pre><code data-citation>@inproceedings{10.1145/3829340.3842169,
+author = {Choi, Ikjun and Park, Jungnam and Won, Jungdam},
+title = {MUSUBI: Musculoskeletal Control Using Torque-Space Exploration with Built-In Muscle Dynamics},
+year = {2026},
+isbn = {9798400728426},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3829340.3842169},
+doi = {10.1145/3829340.3842169},
+booktitle = {Proceedings of the SIGGRAPH Asia 2026 Conference Papers},
+articleno = {51},
+numpages = {10},
+location = {Kuala Lumpur, Malaysia},
+series = {SA Conference Papers '26}
+}</code></pre></div>
+        <span class="is-sr-only" data-copy-status role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            The website template is borrowed from
+            <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token":"a48540cc41794640a6abce79af6a94ae"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>

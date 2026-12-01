@@ -1,0 +1,161 @@
+/* Page-specific styles for the MUSUBI project page. */
+.publication-links .button[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+@media (max-width: 480px) { .publication-title.title.is-1 { font-size: 2rem; hyphens: auto; overflow-wrap: normal; word-break: normal; } }
+
+.paper-figure { margin: 1.75rem 0 0; }
+.paper-figure img, .paper-figure video { display: block; width: 100%; height: auto; }
+.paper-figure video { border-radius: 8px; background: #000; }
+.paper-figure figcaption { margin-top: .75rem; color: #626b70; font-size: .9rem; line-height: 1.6; }
+.paper-figure__pair { display: grid; gap: 1.5rem; max-width: 680px; margin: 0 auto; }
+.paper-figure__pair h3 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; color: #48535a; }
+.paper-figure__labels { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .5rem; color: #30383d; font-size: .95rem; text-align: center; }
+
+.citation__code { position: relative; overflow: hidden; border: 1px solid #e2e7ea; border-radius: 10px; background: #f6f8f9; }
+.citation__code pre { margin: 0; padding: 1.25rem 3.25rem 1.25rem 1.5rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; color: #30383d; }
+.citation__code pre, .citation__code code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: .875rem; line-height: 1.7; font-weight: 400; tab-size: 2; }
+@media (max-width: 480px) { .citation__code pre { padding: 1rem 2.75rem 1rem 1rem; } }
+.citation__copy { position: absolute; top: .6rem; right: .6rem; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #626b70; cursor: pointer; }
+.citation__copy[hidden] { display: none; }
+.citation__copy:hover { background: #e6ebee; color: #30383d; }
+.citation__copy:focus-visible { outline: 3px solid #237e9d; outline-offset: 2px; }
+.citation__copy svg[hidden] { display: none; }
+
+/* Shared controls */
+.lab-segmented { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border-radius: 8px; background: #f0f3f4; }
+.lab-segmented[hidden] { display: none; }
+.lab-segmented button { min-height: 36px; padding: .35rem .85rem; border: 0; border-radius: 6px; background: transparent; color: #626b70; font: inherit; font-size: .9rem; cursor: pointer; }
+.lab-segmented button[aria-pressed="true"] { background: #fff; color: #254f5c; box-shadow: 0 1px 3px rgb(35 50 60 / 12%); }
+.lab-segmented button:focus-visible, .lab__button:focus-visible, .curves__legend button:focus-visible, .method__steps button:focus-visible, .motion-carousel__arrow:focus-visible { outline: 3px solid #237e9d; outline-offset: 2px; }
+.lab__button { min-height: 36px; padding: .35rem 1rem; border: 1px solid #d5dce0; border-radius: 8px; background: #fff; color: #30383d; font: inherit; font-size: .9rem; cursor: pointer; }
+.lab__button:hover { background: #f4f6f7; }
+.lab__button[aria-pressed="true"] { background: #30383d; color: #fff; border-color: #30383d; }
+
+/* Motion carousel */
+.motion-carousel { max-width: 560px; margin: 0 auto; text-align: center; }
+.motion-carousel__frame { position: relative; }
+.motion-carousel video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; background: #5a5e61; cursor: pointer; }
+.motion-carousel__arrow { position: absolute; top: 50%; width: 44px; height: 64px; margin-top: -32px; border: 0; border-radius: 10px; background: rgb(255 255 255 / 70%); color: #30383d; font-size: 2rem; line-height: 1; cursor: pointer; }
+.motion-carousel__arrow:hover { background: #fff; }
+.motion-carousel__arrow--prev { left: .5rem; }
+.motion-carousel__arrow--next { right: .5rem; }
+.motion-carousel__caption { margin: .75rem 0 .5rem; color: #30383d; font-size: 1.1rem; font-weight: 600; }
+.motion-carousel__note { margin-top: .5rem; color: #626b70; font-size: .9rem; }
+
+/* Interactive panels */
+.lab { margin-top: 2rem; padding: 1.25rem 1.25rem 1rem; border: 1px solid #e2e7ea; border-radius: 12px; }
+.lab__title { margin: 0 0 .75rem; font-size: 1.1rem; font-weight: 600; color: #30383d; }
+.lab__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.lab__slider { display: grid; gap: .25rem; min-width: 220px; flex: 1; color: #30383d; font-size: .95rem; }
+.lab__slider input { width: 100%; max-width: 320px; accent-color: #30383d; }
+.lab__plot svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.lab__readout { margin: .5rem 0 0; color: #30383d; font-size: .95rem; line-height: 1.6; }
+.lab__note { margin: .5rem 0 0; color: #626b70; font-size: .85rem; line-height: 1.6; }
+.lab-tick { fill: #626b70; font-size: 13px; }
+.lab-strong { fill: #1d4f9c; font-weight: 600; }
+.lab-label { fill: #48535a; font-size: 14px; }
+.lab-value { fill: #1d4f9c; font-size: 14px; font-weight: 600; }
+
+/* Policy / simulator diagram (slide layout) and method steps */
+.diagram { margin: 1.5rem 0 2rem; }
+.diagram__plot > svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.diagram__svg--narrow { max-width: 420px; margin: 0 auto; }
+.d-move { transition: transform 650ms cubic-bezier(.4, 0, .2, 1), opacity 400ms ease, color 400ms ease; }
+.d-box { transition: width 650ms cubic-bezier(.4, 0, .2, 1), height 650ms cubic-bezier(.4, 0, .2, 1); }
+.diagram__plot--static .d-move, .diagram__plot--static .d-box { transition: none; }
+.d-title { fill: #52514e; font-size: 39px; font-weight: 700; }
+.d-label { fill: #52514e; font-size: 34px; }
+.d-noise__color { transition: opacity 400ms ease; }
+.d-strong { font-weight: 700; }
+.diagram__svg--narrow .d-title { font-size: 48px; }
+.diagram__svg--narrow .d-label { font-size: 42px; }
+.d-wires--in { animation: d-fade 450ms ease 380ms both; }
+@keyframes d-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .d-move, .d-box { transition: none; } .d-wires--in { animation: none; } }
+
+.method__bar { display: flex; align-items: flex-start; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.method__steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.method__steps button { position: relative; overflow: hidden; padding: .35rem .75rem; border: 1px solid #d5dce0; border-radius: 999px; background: #fff; color: #626b70; font: inherit; font-size: .85rem; cursor: pointer; }
+.method__num { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; margin-right: .2rem; border-radius: 50%; background: #eef1f3; font-size: .75rem; }
+.method__steps button[aria-pressed="true"] { border-color: #30383d; color: #30383d; }
+.method__steps button[aria-pressed="true"] .method__num { background: #30383d; color: #fff; }
+.method__caption { min-height: 4.8em; margin: .75rem auto 0; max-width: 40rem; color: #30383d; text-align: center; line-height: 1.6; }
+.method__caption-title { display: none; }
+@media (max-width: 700px) {
+  .method__label { display: none; }
+  .method__steps button { padding: .35rem .5rem; }
+  .method__num { margin-right: 0; }
+  .method__caption-title { display: block; margin-bottom: .25rem; }
+}
+.method noscript img { display: block; width: 100%; margin-top: 1rem; }
+
+/* Progress of an auto-advancing step, drawn along the bottom of its button */
+.lab-segmented button { position: relative; overflow: hidden; }
+.seq-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #30383d; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+button:not([aria-pressed="true"]) > .seq-progress { visibility: hidden; }
+@keyframes seq-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lab__head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.lab__head .lab__title { margin: 0; }
+.lab__icon { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid #d5dce0; border-radius: 50%; background: #fff; color: #30383d; fill: currentColor; cursor: pointer; }
+.lab__icon:hover { background: #f4f6f7; }
+.lab__icon:focus-visible { outline: 3px solid #237e9d; outline-offset: 2px; }
+.lab-lead { margin-top: 2rem; }
+
+/* Learning-curve explorer */
+.curves__controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.curves__stage { position: relative; }
+.curves__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .5rem; margin-top: .5rem; }
+.curves__legend button { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem; border: 0; border-radius: 6px; background: transparent; color: #30383d; font: inherit; font-size: .875rem; cursor: pointer; }
+.curves__legend button:hover { background: #f0f3f4; }
+.curves__legend button[aria-pressed="false"] { color: #a3abb0; text-decoration: line-through; }
+.curves__legend i, .curve-tip i { display: inline-block; width: 14px; height: 3px; background: var(--series-color); }
+.curves__legend button[aria-pressed="false"] i { opacity: .3; }
+.curve-tip { position: absolute; top: 12px; z-index: 2; min-width: 13rem; padding: .5rem .65rem; border: 1px solid #e2e7ea; border-radius: 8px; background: rgb(255 255 255 / 95%); box-shadow: 0 2px 8px rgb(35 50 60 / 12%); font-size: .8rem; pointer-events: none; }
+.curve-tip[hidden] { display: none; }
+.curve-tip > div { display: flex; align-items: center; gap: .4rem; }
+.curve-tip strong { margin-left: auto; padding-left: .75rem; font-variant-numeric: tabular-nums; }
+.curve-tip__x { margin-bottom: .2rem; color: #626b70; }
+.curves noscript img { display: block; width: 100%; margin-top: 1rem; }
+.curves__dash { margin-left: .4rem; vertical-align: middle; }
+@media (max-width: 720px) {
+  .lab { padding: 1rem .75rem .75rem; }
+}
+
+/* Elbow combinations (talk slides 7 and 8) */
+.elbow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 1rem; }
+.elbow--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+.elbow__arm { display: block; width: 100%; height: auto; }
+.elbow__plot svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.elbow-axis-title { fill: #52514e; font-size: 16px; }
+.elbow-tick { fill: #52514e; font-size: 17px; }
+.elbow-note { font-size: 17px; font-weight: 600; }
+.elbow-chip rect { transition: stroke 120ms, stroke-width 120ms; }
+.elbow-chip--picked rect { stroke: #1a1a1a; stroke-width: 3.4; }
+.elbow__legend { margin: .5rem 0 0 auto; border-collapse: collapse; font-size: .95rem; color: #52514e; }
+.elbow__legend th, .elbow__legend td { padding: .1rem .75rem; font-weight: 400; text-align: center; }
+.elbow__legend tr:first-child th { border-bottom: 1px solid #c9c8c3; }
+.elbow__legend td, .elbow__legend tr:first-child th:not(:first-child) { border-left: 1px solid #c9c8c3; }
+.elbow__legend .is-triceps { color: #7b4fb8; text-align: right; }
+.elbow__legend .is-biceps { color: #b07d00; text-align: right; }
+.dot { display: inline-block; width: 13px; height: 13px; border: 2px solid; border-radius: 50%; vertical-align: middle; }
+.dot--triceps { border-color: #7b4fb8; }
+.dot--biceps { border-color: #e0a21b; }
+.dot--triceps.dot--on { background: #7b4fb8; }
+.dot--biceps.dot--on { background: #e0a21b; }
+@media (max-width: 640px) { .elbow, .elbow--wide { grid-template-columns: 1fr; } .elbow__arm { max-width: 260px; margin: 0 auto; } }
+
+/* Muscle count and hip torque (talk slide 10) */
+.noise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); align-items: center; gap: 1rem; }
+.noise__plot svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.noise__card { margin: 0; text-align: center; }
+.noise__card[hidden] { display: none; }
+.noise:has(.noise__card[hidden]) { grid-template-columns: 1fr; }
+.noise__card img { display: block; width: 100%; height: auto; }
+.noise__card figcaption { margin-top: .4rem; color: #2d2c29; font-size: .85rem; font-weight: 600; }
+.noise-tick { fill: #52514e; font-size: 17px; }
+.noise-axis { fill: #52514e; font-size: 17px; }
+.noise-curve-label { font-size: 18px; }
+.noise-curve-label--on { font-weight: 600; }
+.noise-note { font-size: 17px; }
+@media (max-width: 640px) { .noise { grid-template-columns: 1fr; } .noise__card { max-width: 220px; margin: 0 auto; } }
+.motion-carousel__toggle { position: absolute; right: .75rem; bottom: .75rem; width: 40px; height: 40px; border: 0; background: rgb(255 255 255 / 80%); }
+.motion-carousel__toggle[hidden] { display: none; }
