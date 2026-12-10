@@ -147,8 +147,6 @@ button:not([aria-pressed="true"]) > .seq-progress { visibility: hidden; }
 .noise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); align-items: center; gap: 1rem; }
 .noise__plot svg { display: block; width: 100%; height: auto; font-family: inherit; }
 .noise__card { margin: 0; text-align: center; }
-.noise__card[hidden] { display: none; }
-.noise:has(.noise__card[hidden]) { grid-template-columns: 1fr; }
 .noise__card img { display: block; width: 100%; height: auto; }
 .noise__card figcaption { margin-top: .4rem; color: #2d2c29; font-size: .85rem; font-weight: 600; }
 .noise-tick { fill: #52514e; font-size: 17px; }

@@ -261,11 +261,11 @@
     const readout = root.querySelector('[data-noise-readout]');
     const card = root.querySelector('[data-noise-card]');
     const RAMP = ['#e06b60', '#c93126', '#7a140e'];
-    let character = 'ostrich', count = 120;
+    let count = 120;
     const LIM = 0.42;
     const gauss = (v, s) => Math.exp(-0.5 * (v / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
     function draw() {
-      const ch = data[character];
+      const ch = data.ostrich;
       // Narrow screens: a compact plot with the labels stacked to the right of the peaks.
       const narrow = host.clientWidth < 520;
       const [W, H, L, R, T, B] = narrow ? [480, 420, 40, 12, 18, 84] : [760, 470, 54, 250, 22, 92];
@@ -318,16 +318,11 @@
         <strong style="color:${RAMP[ch.variants.indexOf(cur)]}">${cur.std.toFixed(3)}</strong> (1 std).
         Noise on the joint torque: <strong style="color:${C.torque}">${data.sigmaTorque.toFixed(3)}</strong> at any muscle count.`;
       if (card) {
-        const show = character === 'ostrich';
-        card.hidden = !show;
-        if (show) {
-          const k = {120: '1x', 240: '2x', 480: '4x'}[count];
-          card.querySelector('img').src = `./assets/diagram/hip-${k}.webp`;
-          card.querySelector('img').alt = `Ostrich right hip muscles with ${count} muscles in the model`;
-        }
+        const k = {120: '1x', 240: '2x', 480: '4x'}[count];
+        card.querySelector('img').src = `./assets/diagram/hip-${k}.webp`;
+        card.querySelector('img').alt = `Ostrich right hip muscles with ${count} muscles in the model`;
       }
     }
-    segmented(root.querySelector('[data-noise-character]'), [['ostrich', 'Ostrich hip'], ['chimanoid', 'Chimanoid lumbar']], character, v => { character = v; draw(); }, 'Character and joint');
     // The muscle count steps 120 -> 240 -> 480 on its own; picking a count jumps there and restarts the timer.
     const counts = data.ostrich.variants.map(v => v.n);
     const countNav = root.querySelector('[data-noise-count]');
