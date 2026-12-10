@@ -227,27 +227,33 @@
   </div>
 </section>
 
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>Muscle-driven policies usually output muscle activations and explore by adding noise to them.
+            Opposing muscles cancel much of that noise, so learning is slow, and it gets slower as the model
+            gains muscles. MUSUBI puts the differentiable muscle dynamics inside the policy and explores in
+            joint-torque space instead. The trained policy still outputs only muscle activations. It learns
+            walk, run and backflip tracking much faster than activation-driven baselines and works on human,
+            ostrich and chimanoid models.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="problem">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">Exploration Noise on Muscle Activations</h2>
+        <h2 class="title is-3 has-text-centered">Why activation noise explores poorly</h2>
         <div class="content has-text-justified">
-          <p>At each step, the policy network takes the current state and outputs muscle activations. The
-            simulator runs the muscle dynamics, steps the physics, and returns the next state and a tracking
-            reward. During training, the policy adds random noise to the activations to explore better actions.</p>
-        </div>
-        <figure class="diagram" data-diagram='{"title": "Conventional RL training for muscle control", "layout": "usual", "noise": true}'>
-          <div class="diagram__plot" data-diagram-plot></div>
-          <noscript><img src="./assets/activation_space_control.png" alt="Policy outputs muscle activations. Noise is added to each activation before the simulator."></noscript>
-        </figure>
-
-        <div class="content has-text-justified">
-          <p>A muscle can only pull, so the elbow uses the biceps to bend the arm and the triceps to extend it.
-            If each muscle randomly contracts or relaxes, there are four cases. Only one of them bends the arm.
-            When both contract or both relax, their forces cancel out. Our human model represents the biceps
-            with two lines and the triceps with three. In most of the 32 combinations the biceps and the triceps
-            pull against each other, and only one bends the elbow fully.</p>
+          <p>Muscles only pull, so every joint is driven by opposing groups, and independent noise on their
+            activations mostly cancels at the joint. With one biceps and one triceps, only one of the four
+            contract/relax combinations bends the elbow. Our human model has two biceps lines and three triceps
+            lines, and only one of their 32 combinations bends the elbow fully.</p>
         </div>
         <div class="lab" data-elbow-lab>
           <h3 class="lab__title">Exploration noise on opposing muscles</h3>
@@ -273,11 +279,10 @@
         </div>
 
         <div class="content has-text-justified lab-lead">
-          <p>We see the same effect on an ostrich model. We add independent noise of the same size to every muscle activation and
-            measure how much the right-hip torque changes. When each muscle is split in two or four with the same
-            total strength, more of the noise cancels out and the torque range shrinks. With more muscles,
-            activation noise moves the joints less, and the activation-driven baseline learns more slowly. Noise
-            added directly to the joint torque has the same size at any muscle count.</p>
+          <p>More muscles make it worse. Splitting each ostrich muscle into two or four thinner ones with the
+            same total strength shrinks the hip-torque spread from the same activation noise by about 30% at
+            each step, so the activation-driven baseline learns more slowly. Noise on the joint torque keeps
+            the same size at any muscle count.</p>
         </div>
         <div class="lab" data-noise-lab>
           <div class="lab__head">
@@ -318,7 +323,14 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">Torque-Space Exploration</h2>
+        <h2 class="title is-3 has-text-centered">Exploring in joint-torque space</h2>
+        <div class="content has-text-justified">
+          <p>The policy network predicts muscle activations, and a differentiable muscle layer turns them into
+            joint torques with the exact muscle model. PPO adds its exploration noise to these torques, and the
+            policy gradient flows back through the muscle layer to the activation network. At deployment the
+            noise is dropped and the simulator runs the same muscle model, so the policy only outputs
+            activations.</p>
+        </div>
         <div class="method" data-method>
           <div class="method__bar">
             <nav class="method__steps" data-method-steps aria-label="Method steps"></nav>
@@ -329,11 +341,11 @@
             <p class="method__caption" data-method-caption aria-live="polite"></p>
           </div>
           <script type="application/json">[
-  {"title": "Activation-space exploration", "layout": "usual", "noise": true, "caption": "In the usual setup, the muscle dynamics sits in the simulator, so the exploration noise goes on the muscle activations."},
-  {"title": "Muscle dynamics as a policy layer", "layout": "musubi", "noise": false, "caption": "The muscle dynamics is differentiable, so MUSUBI moves it from the simulator into the policy as its final layer. The layer turns the predicted activations into the joint torque with the exact muscle model, so there is no regression error."},
-  {"title": "Torque-space exploration", "layout": "musubi", "noise": true, "caption": "The exploration noise goes directly on the joint torque, while the muscle activations stay inside the policy."},
-  {"title": "Gradient through the muscle dynamics", "layout": "musubi", "noise": true, "gradient": true, "caption": "PPO computes the policy gradient with respect to the joint torque, the direction that gives a higher reward. The muscle layer is differentiable, so the gradient flows back through it and updates the activation network."},
-  {"title": "Inference with muscle activations only", "layout": "usual", "noise": false, "caption": "After training, we remove the exploration noise and move the muscle dynamics back into the simulator. The policy outputs only muscle activations. The simulator uses the same muscle dynamics, so it produces the same joint torques as the policy layer."}
+  {"title": "Activation-space exploration", "layout": "usual", "noise": true, "caption": "Usually the muscle dynamics is part of the simulator, so the noise goes on the activations."},
+  {"title": "Muscle dynamics as a policy layer", "layout": "musubi", "noise": false, "caption": "MUSUBI moves the differentiable muscle dynamics into the policy as its last layer. It uses the exact muscle model, so nothing is approximated."},
+  {"title": "Torque-space exploration", "layout": "musubi", "noise": true, "caption": "The noise goes on the joint torque. The activations stay inside the policy."},
+  {"title": "Gradient through the muscle dynamics", "layout": "musubi", "noise": true, "gradient": true, "caption": "The PPO gradient with respect to the torque flows back through the muscle layer and updates the activation network."},
+  {"title": "Inference with muscle activations only", "layout": "usual", "noise": false, "caption": "At deployment the noise is dropped and the muscle layer moves back into the simulator. It is the same model, so the joint torques do not change."}
 ]</script>
           <noscript>
             <img src="./assets/activation_space_control.png" alt="Activation-space exploration diagram">
@@ -349,7 +361,13 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">Sample Efficiency</h2>
+        <h2 class="title is-3 has-text-centered">Faster learning than activation-driven control</h2>
+        <div class="content has-text-justified">
+          <p>On walk, run and backflip tracking, MUSUBI learns much faster than both activation-driven
+            baselines and comes close to the final reward of direct torque control. The remaining gap is
+            largest on backflip, where muscle limits matter most. With 2&times; and 4&times; more muscles,
+            MUSUBI learns at about the same rate while the activation-driven baseline slows down.</p>
+        </div>
         <div class="curves" data-curves data-src="./assets/curves.json"
              data-note-tracking="Deterministic evaluation reward over training samples. Mean of three runs with the same seeds for every method. The shaded band spans the minimum and maximum across seeds. Torque-driven policies output joint torques directly, without muscles. The clipped variant limits them to muscle-induced torque bounds."
              data-note-muscles="MUSUBI and the activation-driven baseline with 1&times;, 2&times; and 4&times; the base muscle count. The shaded band spans the minimum and maximum across seeds.">
