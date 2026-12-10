@@ -38,7 +38,7 @@
 .motion-carousel__arrow:hover { background: #fff; }
 .motion-carousel__arrow--prev { left: .5rem; }
 .motion-carousel__arrow--next { right: .5rem; }
-.motion-carousel__intro { margin: 0 0 1.75rem; text-align: center; font-size: clamp(1.625rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.motion-carousel__subtitle { margin-top: 1rem; color: #30383d; font-size: 1.1rem; text-align: center; text-wrap: balance; }
 .motion-carousel__caption { margin: .75rem 0 .5rem; color: #30383d; font-size: 1.1rem; font-weight: 600; }
 
 /* Interactive panels */
