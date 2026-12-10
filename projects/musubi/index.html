@@ -205,6 +205,7 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
+      <h2 class="motion-carousel__intro">Explore in torque space. Control with muscles.</h2>
       <div class="motion-carousel" data-carousel>
         <div class="motion-carousel__frame">
           <video muted playsinline preload="metadata" width="720" height="720" poster="./assets/clip-walk.jpg" aria-label="Walk"></video>
@@ -214,7 +215,7 @@
         </div>
         <p class="motion-carousel__caption" data-caption></p>
         <nav class="lab-segmented motion-carousel__nav" data-motions aria-label="Choose a motion"></nav>
-        <p class="motion-carousel__note">Muscle-driven policies trained with MUSUBI. At run time the character is driven only by the muscle activations the policy outputs.</p>
+        <p class="motion-carousel__note">Policies trained with MUSUBI. The character is driven only by muscle activations.</p>
         <script type="application/json">[
   {"name": "Walk", "caption": "Human walk imitation", "video": "./assets/clip-walk.mp4", "poster": "./assets/clip-walk.jpg"},
   {"name": "Run", "caption": "Human run imitation", "video": "./assets/clip-run.mp4", "poster": "./assets/clip-run.jpg"},
@@ -227,33 +228,15 @@
   </div>
 </section>
 
-<section class="section" id="overview">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-justified">
-          <p>Muscle-driven policies usually output muscle activations and explore by adding noise to them.
-            Opposing muscles cancel much of that noise, so learning is slow, and it gets slower as the model
-            gains muscles. MUSUBI puts the differentiable muscle dynamics inside the policy and explores in
-            joint-torque space instead. The trained policy still outputs only muscle activations. It learns
-            walk, run and backflip tracking much faster than activation-driven baselines and works on human,
-            ostrich and chimanoid models.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="problem">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3 has-text-centered">Why activation noise explores poorly</h2>
         <div class="content has-text-justified">
-          <p>Muscles only pull, so every joint is driven by opposing groups, and independent noise on their
-            activations mostly cancels at the joint. With one biceps and one triceps, only one of the four
-            contract/relax combinations bends the elbow. Our human model has two biceps lines and three triceps
-            lines, and only one of their 32 combinations bends the elbow fully.</p>
+          <p>Muscles only pull, so opposing muscles cancel most of the noise added to their activations.
+            With one biceps and one triceps, one of four contract/relax combinations bends the elbow.
+            With two biceps and three triceps lines, one of 32 does.</p>
         </div>
         <div class="lab" data-elbow-lab>
           <h3 class="lab__title">Exploration noise on opposing muscles</h3>
@@ -279,10 +262,8 @@
         </div>
 
         <div class="content has-text-justified lab-lead">
-          <p>More muscles make it worse. Splitting each ostrich muscle into two or four thinner ones with the
-            same total strength shrinks the hip-torque spread from the same activation noise by about 30% at
-            each step, so the activation-driven baseline learns more slowly. Noise on the joint torque keeps
-            the same size at any muscle count.</p>
+          <p>More muscles make it worse. Each time we split the ostrich muscles in two, the same
+            activation noise moves the hip about 30% less. Noise on the joint torque stays the same.</p>
         </div>
         <div class="lab" data-noise-lab>
           <div class="lab__head">
@@ -323,11 +304,9 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3 has-text-centered">Exploring in joint-torque space</h2>
         <div class="content has-text-justified">
-          <p>The policy network predicts muscle activations, and a differentiable muscle layer turns them into
-            joint torques with the exact muscle model. PPO adds its exploration noise to these torques, and the
-            policy gradient flows back through the muscle layer to the activation network. At deployment the
-            noise is dropped and the simulator runs the same muscle model, so the policy only outputs
-            activations.</p>
+          <p>MUSUBI makes the differentiable muscle dynamics the last layer of the policy. PPO adds noise to
+            the joint torques it outputs, and the gradient flows back through the muscle layer.
+            At run time the policy outputs only muscle activations.</p>
         </div>
         <div class="method" data-method>
           <div class="method__bar">
@@ -361,10 +340,9 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3 has-text-centered">Faster learning than activation-driven control</h2>
         <div class="content has-text-justified">
-          <p>On walk, run and backflip tracking, MUSUBI learns much faster than both activation-driven
-            baselines and comes close to the final reward of direct torque control. The remaining gap is
-            largest on backflip, where muscle limits matter most. With 2&times; and 4&times; more muscles,
-            MUSUBI learns at about the same rate while the activation-driven baseline slows down.</p>
+          <p>MUSUBI learns walk, run and backflip much faster than activation-driven baselines, and nearly
+            matches direct torque control on walk and run. With 2&times; and 4&times; more muscles it learns at
+            about the same rate, while the baseline slows down.</p>
         </div>
         <div class="curves" data-curves data-src="./assets/curves.json"
              data-note-tracking="Deterministic evaluation reward over training samples. Mean of three runs with the same seeds for every method. The shaded band spans the minimum and maximum across seeds. Torque-driven policies output joint torques directly, without muscles. The clipped variant limits them to muscle-induced torque bounds."
