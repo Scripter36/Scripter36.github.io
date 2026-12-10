@@ -81,9 +81,15 @@
 .method__caption { min-height: 4.8em; margin: .75rem auto 0; max-width: 40rem; color: #30383d; text-align: center; line-height: 1.6; }
 .method__caption-title { display: none; }
 @media (max-width: 700px) {
-  .method__label { display: none; }
-  .method__steps button { padding: .35rem .5rem; }
-  .method__num { margin-right: 0; }
+  /* Phones: the steps become one segmented track, filled up to the current step */
+  .method__bar { align-items: center; }
+  .method__steps { flex: 1; flex-wrap: nowrap; gap: 4px; }
+  .method__steps button { flex: 1; height: 2rem; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .method__steps button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #d5dce0; }
+  .method__steps button[aria-pressed="true"]::before { background: #a9b2b6; }
+  .method__steps button.is-done::before { background: #30383d; }
+  .method__steps .seq-progress { top: 50%; bottom: auto; height: 4px; margin-top: -2px; border-radius: 2px; }
+  .method__label, .method__num { display: none; }
   .method__caption-title { display: block; margin-bottom: .25rem; }
 }
 .method noscript img { display: block; width: 100%; margin-top: 1rem; }

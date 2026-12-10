@@ -155,7 +155,7 @@
       const chipW = (n - 1) * step + 2 * r + 2 * pad, chipH = 2 * r + (small ? 10 : 22), gapX = small ? 8 : 12;
       const maxPerRow = Math.max(...[...rows.values()].map(v => v.length));
       const axisX = fs * 4.6, chipX = axisX + 26, top = small ? 70 : 54;
-      const pitch = small ? chipH + 5 : chipH + 18;                   // per 1/6 of torque for 5 muscles
+      const pitch = small ? chipH + 12 : chipH + 18;                  // per 1/6 of torque for 5 muscles
       const unit = small ? pitch * 6 : pitch * 1;                      // pixels per unit torque
       const yOf = t => top + 24 + (1 - t) * unit;
       const H = yOf(-1) + chipH + 32;
@@ -182,8 +182,10 @@
         if (!ks.length) return;
         const ys = ks.map(k => yOf(k / 600));
         const most = Math.max(...ks.map(k => rows.get(k).length));
+        // The vertical margin stays below half the row gap so neighbouring rows never overlap the box.
+        const my = Math.min(7, (pitch - chipH) / 2 - 1.5);
         const x0 = chipX - 7, x1 = chipX + most * (chipW + gapX) - gapX + 7;
-        const y0 = Math.min(...ys) - 7, y1 = Math.max(...ys) + chipH + 7;
+        const y0 = Math.min(...ys) - my, y1 = Math.max(...ys) + chipH + my;
         el('rect', {x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 7, fill, stroke: color, 'stroke-width': 2.2}, svg);
         text(svg, x1 + 12, (y0 + y1) / 2 + fs * 0.35, word, {class: 'elbow-note', style: `fill:${wordColor};font-size:${fs}px`});
       };
@@ -258,7 +260,6 @@
   function noiseLab(root) {
     const data = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
     const host = root.querySelector('[data-noise-plot]');
-    const readout = root.querySelector('[data-noise-readout]');
     const card = root.querySelector('[data-noise-card]');
     const RAMP = ['#e06b60', '#c93126', '#7a140e'];
     let count = 120;
@@ -314,9 +315,6 @@
       (narrow ? ['Torque noise:', 'same at any', 'muscle count'] : ['Torque noise:', 'same at any muscle count']).forEach((line, k) =>
         text(svg, lx, ty + k * (fs + 5), line, {class: 'noise-curve-label noise-curve-label--on', style: `fill:${C.torque};font-size:${fs}px`}));
       const cur = ch.variants.find(v => v.n === count);
-      readout.innerHTML = `With ${count} muscles, independent noise of the same size on every activation changes the ${ch.joint} torque by
-        <strong style="color:${RAMP[ch.variants.indexOf(cur)]}">${cur.std.toFixed(3)}</strong> (1 std).
-        Noise on the joint torque: <strong style="color:${C.torque}">${data.sigmaTorque.toFixed(3)}</strong> at any muscle count.`;
       if (card) {
         const k = {120: '1x', 240: '2x', 480: '4x'}[count];
         card.querySelector('img').src = `./assets/diagram/hip-${k}.webp`;
@@ -580,7 +578,7 @@
       toggle: root.querySelector('[data-method-toggle]'), name: 'method steps',
       progress: i => buttons[i].querySelector('.seq-progress'),
       onStep: i => {
-        buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+        buttons.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); b.classList.toggle('is-done', k < i); });
         show(steps[i]);
         caption.innerHTML = `<strong class="method__caption-title">${i + 1}. ${steps[i].title}</strong>${steps[i].caption}`;
       },
