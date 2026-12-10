@@ -40,7 +40,6 @@
 .motion-carousel__arrow--next { right: .5rem; }
 .motion-carousel__intro { margin: 0 0 1.75rem; text-align: center; font-size: clamp(1.625rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .motion-carousel__caption { margin: .75rem 0 .5rem; color: #30383d; font-size: 1.1rem; font-weight: 600; }
-.motion-carousel__note { margin-top: .5rem; color: #626b70; font-size: .9rem; }
 
 /* Interactive panels */
 .lab { margin-top: 2rem; padding: 1.25rem 1.25rem 1rem; border: 1px solid #e2e7ea; border-radius: 12px; }
